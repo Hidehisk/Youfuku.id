@@ -269,6 +269,21 @@ header img{mix-blend-mode:screen}
 #cart-tutup{font-weight:600;font-size:14px;padding:8px 12px}
 #cart-fab{position:fixed;right:16px;bottom:16px;z-index:40;background:#C9283B;color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #cart-fab[hidden]{display:none}
+#cart-pop .cart-head{background:#111113;color:#fff;border-radius:18px;padding:16px 18px;border-bottom:4px solid #F04E5E}
+.cart-head p{font-size:12px;color:#D5D8DD;margin-top:4px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;background:#F4F4F5;border-radius:14px;padding:12px 14px;margin-bottom:8px;border-left:4px solid #F04E5E}
+.cart-item small{display:block;color:#52525B;margin-top:2px}
+.cart-item button{font-size:12px;color:#C9283B;text-decoration:underline}
+#cart-pop #cart-list>li{border-top:0}
+#cart-progress progress{display:block;width:100%;height:8px;margin-top:4px;accent-color:#C9283B}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px dashed #D4D4D8}
+.cart-total b{font-size:24px}
+.lanjut{display:flex;flex-direction:column;align-items:center;gap:4px;margin:32px auto 0;width:max-content;max-width:90%;text-align:center;font-weight:700;color:#C9283B}
+.lanjut small{color:#52525B;font-weight:500}
+.lanjut span{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:#C9283B;color:#fff;font-size:22px;animation:turun 1.4s ease-in-out infinite}
+@keyframes turun{50%{transform:translateY(6px)}}
+section[id]{scroll-margin-top:72px}
+.alur .no{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:#C9283B;color:#fff;font-weight:700;font-size:12px}
 </style>
 </head>
 <body class="font-sans antialiased selection:bg-roseBrand selection:text-white arch-grid">
@@ -354,11 +369,11 @@ header img{mix-blend-mode:screen}
             </div>
 
             <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[56px] tracking-[-0.03em] text-charcoal leading-[1.08]">
-              Pesan akrilik custom dari rumah, <span class="brass-text">sampai di rumah.</span>
+              Dari Desain hingga <span class="brass-text">Tiba di Tujuan.</span>
             </h1>
 
             <p class="mt-5 sm:mt-6 text-sm sm:text-lg text-zinc-600 max-w-2xl mx-auto  leading-relaxed">
-              Pilih ukuran, lihat estimasi harganya, lalu pesan lewat WhatsApp. Kami potong sesuai desain Anda dan kirim ke alamat Anda.
+              <strong>Custom akrilik &amp; cutting stiker:</strong> pilih bahan dan ukuran, kirim desain, kami kerjakan, lalu kami antar ke tujuan Anda.
             </p>
 
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center  gap-3.5">
@@ -402,6 +417,30 @@ header img{mix-blend-mode:screen}
           </div>
       </div>
     </section>
+
+    <section id="info-akrilik" class="py-16 border-b border-zinc-200/70">
+  <div class="max-w-5xl mx-auto px-4">
+    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-center">Kenali Pengerjaan Akrilik</h2>
+    <p class="text-center text-zinc-600 mt-3 mb-8">Potong bentuknya, lalu tambahkan tekukan atau grafir kalau perlu.</p>
+    <div class="grid md:grid-cols-3 gap-5"><article class="acrylic-panel rounded-3xl p-5">
+        <svg viewBox="0 0 320 170" class="w-full rounded-2xl" style="background:#27272A" role="img" aria-label="Ilustrasi Cutting Akrilik"><rect x="40" y="30" width="240" height="110" rx="6" fill="#BAE6FD" opacity=".35"/><circle cx="160" cy="85" r="42" fill="none" stroke="#F04E5E" stroke-width="3" stroke-dasharray="8 6"/><path d="M202 85L210 15" stroke="#F04E5E" stroke-width="3"/></svg>
+        <h3 class="font-display font-extrabold text-lg mt-4">Cutting Akrilik</h3>
+        <p class="text-sm text-zinc-600 mt-2">Lembaran akrilik dipotong dengan laser mengikuti bentuk desain. Hasil tepinya rapi.</p>
+        <p class="text-sm mt-3"><b>Contoh:</b> gantungan kunci, papan nama, cover motor.</p>
+      </article><article class="acrylic-panel rounded-3xl p-5">
+        <svg viewBox="0 0 320 170" class="w-full rounded-2xl" style="background:#27272A" role="img" aria-label="Ilustrasi Bending Akrilik"><path d="M75 35L135 120H260" fill="none" stroke="#BAE6FD" stroke-width="14" stroke-linejoin="round"/><circle cx="135" cy="120" r="10" fill="#F04E5E"/></svg>
+        <h3 class="font-display font-extrabold text-lg mt-4">Bending Akrilik</h3>
+        <p class="text-sm text-zinc-600 mt-2">Akrilik dipanaskan pada satu garis lalu ditekuk hingga membentuk sudut.</p>
+        <p class="text-sm mt-3"><b>Contoh:</b> stand tablet, rak dinding, display produk.</p>
+      </article><article class="acrylic-panel rounded-3xl p-5">
+        <svg viewBox="0 0 320 170" class="w-full rounded-2xl" style="background:#27272A" role="img" aria-label="Ilustrasi Grafir Akrilik"><rect x="50" y="30" width="220" height="110" rx="10" fill="#BAE6FD" opacity=".3"/><text x="160" y="98" text-anchor="middle" font-size="38" font-weight="700" font-family="Arial" fill="#fff" opacity=".85">NAMA</text></svg>
+        <h3 class="font-display font-extrabold text-lg mt-4">Grafir Akrilik</h3>
+        <p class="text-sm text-zinc-600 mt-2">Laser mengikis permukaan sehingga muncul tulisan atau gambar, tanpa memotong tembus.</p>
+        <p class="text-sm mt-3"><b>Contoh:</b> nama, logo, ucapan pada plakat.</p>
+      </article></div>
+    <a href="#kalkulator-akrilik" class="lanjut"><small>Sudah paham?</small>Hitung harga akrilik<span aria-hidden="true">↓</span></a>
+  </div>
+</section>
 
     <!-- ==================== 3. KALKULATOR 1: CUSTOM AKRILIK ==================== -->
     <section id="kalkulator-akrilik" class="py-16 sm:py-24 border-b border-zinc-200/70">
@@ -510,8 +549,17 @@ header img{mix-blend-mode:screen}
 
             <!-- Upload File Desain (Opsional) -->
             
+          <div class="rounded-2xl border border-zinc-200 bg-white p-4">
+              <label class="flex gap-3 text-sm font-semibold cursor-pointer"><input id="akrilik-opt-grafir" type="checkbox" class="w-4 h-4 accent-rose-600"> Tambah grafir</label>
+              <div id="grafir-box" class="hidden mt-3">
+                <div class="grid grid-cols-2 gap-3 text-xs font-semibold">
+                  <label>Panjang grafir (cm)<input id="grafir-p" type="number" min="1" step="0.5" value="5" class="w-full border border-zinc-300 px-3 py-2 text-sm mt-1"></label>
+                  <label>Lebar grafir (cm)<input id="grafir-l" type="number" min="1" step="0.5" value="5" class="w-full border border-zinc-300 px-3 py-2 text-sm mt-1"></label>
+                </div>
+                <p id="grafir-info" class="text-sm font-semibold mt-2" aria-live="polite"></p>
+              </div>
+            </div>
           </div>
-
           <!-- Kolom Output -->
           <div class="lg:col-span-5 bg-gradient-to-b from-zinc-50/90 to-white/90 border-t lg:border-t-0 lg:border-l border-zinc-200/80 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
             <div>
@@ -571,6 +619,41 @@ header img{mix-blend-mode:screen}
           </div>
         </div>
       </div>
+    <a href="#kalkulator-stiker" class="lanjut"><small>Mau sekalian pesan stiker?</small>Lanjut hitung cutting stiker<span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section id="info-stiker" class="py-16 border-b border-zinc-200/70">
+  <div class="max-w-5xl mx-auto px-4">
+    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-center">Cutting Stiker atau Print Stiker?</h2>
+    <p class="text-center text-zinc-600 mt-3 mb-8">Bedanya ada di cara membuat warna dan bentuknya.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="acrylic-panel rounded-3xl p-5">
+        <svg viewBox="0 0 320 150" class="w-full rounded-2xl" role="img" aria-label="Contoh desain Cutting Stiker"><rect width="320" height="150" fill="#27272A"/><text x="160" y="90" text-anchor="middle" font-size="54" font-weight="800" font-family="Arial" fill="#F04E5E">RACING</text><path d="M55 112H265" stroke="#fff" stroke-width="8"/></svg>
+        <h3 class="font-display font-extrabold text-xl mt-4">Cutting Stiker</h3>
+        <p class="text-sm text-zinc-600 mt-2">Lembaran stiker yang sudah berwarna dipotong mesin mengikuti bentuk huruf atau logo, tanpa dicetak tinta. Yang menempel hanya bentuk potongannya.</p>
+        <p class="text-sm mt-3"><b>Desain yang cocok:</b> tulisan, nama, nomor, logo sederhana, dan garis dekorasi motor atau kaca.</p>
+        <p class="text-sm mt-1"><b>Perlu diingat:</b> warnanya solid per lembar. Tidak bisa foto atau gradasi, dan detail yang terlalu kecil sulit dipotong.</p>
+      </article>
+      <article class="acrylic-panel rounded-3xl p-5">
+        <svg viewBox="0 0 320 150" class="w-full rounded-2xl" role="img" aria-label="Contoh desain Print Stiker"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F59E0B"/><stop offset=".5" stop-color="#F04E5E"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><rect width="320" height="150" fill="#27272A"/><rect x="70" y="16" width="180" height="118" rx="16" fill="#fff"/><rect x="78" y="24" width="164" height="102" rx="10" fill="url(#g)"/><circle cx="200" cy="55" r="16" fill="#FEF3C7"/><path d="M78 116l48-50 30 32 26-20 60 48H88z" fill="#1E1B4B" opacity=".75"/></svg>
+        <h3 class="font-display font-extrabold text-xl mt-4">Print Stiker</h3>
+        <p class="text-sm text-zinc-600 mt-2">Gambar dicetak dengan tinta di atas bahan stiker putih atau bening, lalu dipotong.</p>
+        <p class="text-sm mt-3"><b>Desain yang cocok:</b> foto, ilustrasi penuh warna, gradasi, dan label kemasan.</p>
+        <p class="text-sm mt-1"><b>Perlu diingat:</b> biasanya perlu laminasi agar tahan air dan gores.</p>
+      </article>
+    </div>
+    <div class="acrylic-panel rounded-3xl p-6 mt-6">
+      <p class="font-semibold text-center text-base sm:text-lg rounded-2xl px-4 py-3" style="background:#C9283B;color:#fff">⚠️ Saat ini Youfuku baru melayani <b>cutting stiker</b>, belum print stiker.</p>
+      <h3 class="font-display font-extrabold text-xl mt-5 mb-3">Kenapa pilih cutting stiker?</h3>
+      <ul class="grid sm:grid-cols-2 gap-3 text-sm list-disc pl-5">
+        <li><b>Warna lebih awet.</b> Warnanya berasal dari bahan stiker, bukan tinta cetak di permukaan.</li>
+        <li><b>Tampilan bersih.</b> Hanya bentuk huruf atau logo yang menempel, tanpa kotak latar.</li>
+        <li><b>Tajam dan tegas.</b> Cocok untuk tulisan dan nomor yang harus terbaca jelas.</li>
+        <li><b>Praktis untuk luar ruangan.</b> Pilihan umum untuk motor, helm, kaca, dan papan usaha tanpa perlu laminasi.</li>
+      </ul>
+    </div>
+  </div>
+<a href="#kalkulator-stiker" class="lanjut"><small>Sudah paham bedanya?</small>Hitung harga cutting stiker<span aria-hidden="true">↓</span></a>
     </section>
 
     <!-- ==================== 4. KALKULATOR 2: CUSTOM CUTTING STIKER ==================== -->
@@ -721,7 +804,8 @@ header img{mix-blend-mode:screen}
         </div>
 
         <div id="keranjang" class="acrylic-panel rounded-3xl p-6 sm:p-8 mt-8 space-y-4">
-  <h2 class="font-display font-extrabold text-2xl">Keranjang</h2>
+  <div class="cart-head"><h2 class="font-display font-extrabold text-2xl">Keranjang Anda</h2><p>Cek pesanan → kirim ke WhatsApp → kami konfirmasi harga final</p></div>
+  <div id="cart-progress" aria-live="polite"></div>
   <ul id="cart-list" class="divide-y divide-zinc-200 text-sm"></ul>
   <label class="flex gap-3 text-sm"><input id="cart-express" type="checkbox"> Pengerjaan express (sekali per pesanan)</label>
   <label class="flex gap-3 text-sm"><input id="cart-kirim" type="checkbox"> Pakai jasa kirim Youfuku (lewati kalau pesan GoSend sendiri)</label>
@@ -1248,6 +1332,20 @@ header img{mix-blend-mode:screen}
           extrasList.push(ACRYLIC_PRICING_CONFIG.extras.holes.label);
         }
 
+        const useGrafir = document.getElementById('akrilik-opt-grafir').checked;
+        document.getElementById('grafir-box').classList.toggle('hidden', !useGrafir);
+        if (useGrafir) {
+          // harga sementara: Rp50/cm², minimum Rp5.000 per pcs
+          const gp = Math.min(length, Math.max(0, parseFloat(document.getElementById('grafir-p').value) || 0));
+          const gl = Math.min(width, Math.max(0, parseFloat(document.getElementById('grafir-l').value) || 0));
+          if (gp && gl) {
+            const biaya = Math.max(5000, gp * gl * 50);
+            unitPrice += biaya;
+            extrasList.push(`Grafir ${gp} × ${gl} cm`);
+            document.getElementById('grafir-info').textContent = `Grafir ${gp} × ${gl} cm: +${formatRupiah(biaya)}/pcs`;
+          } else document.getElementById('grafir-info').textContent = 'Isi ukuran grafirnya.';
+        }
+
         let totalPrice = unitPrice * qty;
         if (useExpress) {
           totalPrice += ACRYLIC_PRICING_CONFIG.extras.express.pricePerOrder;
@@ -1360,13 +1458,21 @@ header img{mix-blend-mode:screen}
       fab.hidden = !cart.length;
       const r = hitungCart();
       el('cart-list').innerHTML = cart.length
-        ? cart.map((c, i) => `<li class="flex justify-between gap-3 py-2"><span>${c.label}</span><span class="shrink-0">${formatRupiah(c.harga)} <button type="button" data-hapus="${i}" class="underline ml-2">Hapus</button></span></li>`).join('')
-        : '<li class="py-2 text-zinc-500">Keranjang masih kosong. Tambahkan dari kalkulator.</li>';
+        ? cart.map((c, i) => {
+            const [nama, ...rinci] = c.label.split(', ');
+            return `<li class="cart-item"><div><b>${nama}</b><small>${rinci.join(' • ')}</small></div><div class="text-right"><b>${formatRupiah(c.harga)}</b><button type="button" data-hapus="${i}">Hapus</button></div></li>`;
+          }).join('')
+        : '<li class="cart-item">Keranjang masih kosong. Tambahkan dari kalkulator.</li>';
+      const bar = (teks, nilai, batas) => `<div class="mb-2 text-xs font-semibold">${teks}<progress max="${batas}" value="${Math.min(nilai, batas)}"></progress></div>`;
+      el('cart-progress').innerHTML =
+        bar(r.barang >= 25000 ? '✓ Minimal order terpenuhi' : `Kurang ${formatRupiah(25000 - r.barang)} untuk minimal order`, r.barang, 25000) +
+        bar(r.barang > ONGKIR.gratisDiAtas ? '✓ Gratis ongkir untuk Kalasan, Prambanan, Berbah' : `Belanja di atas ${formatRupiah(ONGKIR.gratisDiAtas)} gratis ongkir Kalasan, Prambanan, Berbah`, r.barang, ONGKIR.gratisDiAtas);
       el('cart-zona').classList.toggle('hidden', !el('cart-kirim').checked);
-      el('cart-ringkas').innerHTML = `Barang: ${formatRupiah(r.barang)}<br>Express: ${formatRupiah(r.express)}<br>Pengiriman: ${r.kirim}<br><strong class="text-lg">Total estimasi: ${formatRupiah(cart.length ? r.total : 0)}</strong>`;
+      const baris = (a, b) => `<div class="flex justify-between gap-3 py-0.5"><span>${a}</span><span class="text-right">${b}</span></div>`;
+      el('cart-ringkas').innerHTML = baris('Harga barang', formatRupiah(r.barang)) + baris('Express', formatRupiah(r.express)) + baris('Pengiriman', r.kirim) +
+        `<div class="cart-total"><span>Total estimasi</span><b>${formatRupiah(cart.length ? r.total : 0)}</b></div><p class="text-xs text-zinc-500 mt-2">Pengerjaan 1–2 hari kerja setelah desain disetujui. Harga final dikonfirmasi via WhatsApp.</p>`;
       const kurang = MIN_ORDER - r.barang;
       el('cart-pesan').disabled = !cart.length || kurang > 0;
-      if (cart.length && kurang > 0) el('cart-ringkas').insertAdjacentHTML('beforeend', `<p class="mt-2 font-semibold" style="color:#C9283B">Minimal order ${formatRupiah(MIN_ORDER)}. Tambah ${formatRupiah(kurang)} lagi.</p>`);
       document.querySelectorAll('[data-badge]').forEach((a) => (a.textContent = `Keranjang (${cart.length})`));
       try { localStorage.setItem('yfk-cart', JSON.stringify(cart)); } catch (e) {}
     }
@@ -1532,7 +1638,7 @@ header img{mix-blend-mode:screen}
       }
     });
 
-    ['akrilik-material', 'akrilik-length', 'akrilik-width', 'akrilik-qty', 'akrilik-opt-bending', 'akrilik-opt-holes', 'akrilik-opt-express'].forEach((id) => {
+    ['akrilik-material', 'akrilik-length', 'akrilik-width', 'akrilik-qty', 'akrilik-opt-bending', 'akrilik-opt-holes', 'akrilik-opt-express', 'akrilik-opt-grafir', 'grafir-p', 'grafir-l'].forEach((id) => {
       const el = document.getElementById(id);
       el.addEventListener('input', calculateAcrylic);
       el.addEventListener('change', calculateAcrylic);
