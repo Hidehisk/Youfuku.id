@@ -1694,8 +1694,11 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
         bar(r.barang > ONGKIR.gratisDiAtas ? '✓ Gratis ongkir untuk Kalasan, Prambanan, Berbah' : `Belanja di atas ${formatRupiah(ONGKIR.gratisDiAtas)} gratis ongkir Kalasan, Prambanan, Berbah`, r.barang, ONGKIR.gratisDiAtas);
       el('cart-zona').classList.toggle('hidden', !el('cart-kirim').checked);
       const baris = (a, b) => `<div class="flex justify-between gap-3 py-0.5"><span>${a}</span><span class="text-right">${b}</span></div>`;
+      const estimasiPengerjaan = el('cart-express').checked
+        ? 'Estimasi pengerjaan express 1–4 jam setelah desain final disetujui.'
+        : 'Estimasi pengerjaan reguler 1–2 hari kerja setelah desain disetujui.';
       el('cart-ringkas').innerHTML = baris('Harga barang', formatRupiah(r.barang)) + baris('Express', formatRupiah(r.express)) + baris('Pengiriman', r.kirim) +
-        `<div class="cart-total"><span>Total estimasi</span><b>${formatRupiah(cart.length ? r.total : 0)}</b></div><p class="text-xs text-zinc-500 mt-2">Pengerjaan 1–2 hari kerja setelah desain disetujui. Harga final dikonfirmasi via WhatsApp.</p>`;
+        `<div class="cart-total"><span>Total estimasi</span><b>${formatRupiah(cart.length ? r.total : 0)}</b></div><p class="text-xs text-zinc-500 mt-2">${estimasiPengerjaan} Harga final dikonfirmasi via WhatsApp.</p>`;
       const kurang = MIN_ORDER - r.barang;
       el('cart-pesan').disabled = !cart.length || kurang > 0;
       document.querySelectorAll('[data-badge]').forEach((a) => (a.textContent = `Keranjang (${cart.length})`));
@@ -1732,7 +1735,7 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
       const hasil = await submitOrderToAppsScript({ service: 'Pesanan Youfuku', specs: `${items.join('; ')}; ${r.kirim}`, express: r.express > 0, estimatedPrice: r.total }, 'cart-file', 'cart-file-status');
       showOrderConfirmation(hasil.orderId, hasil.isPreview);
       tutupCart();
-      const pesan = ['Halo Youfuku, saya mau pesan:', `No. Pesanan: ${hasil.orderId}`, '', ...items, '', `Express: ${r.express ? 'Ya' : 'Tidak'}`, `Pengiriman: ${r.kirim}`, `Estimasi total: ${formatRupiah(r.total)}`, `File desain: ${hasil.fileUrl || '(dikirim via chat)'}`].join('\n');
+      const pesan = ['Halo Youfuku, saya mau pesan:', `No. Pesanan: ${hasil.orderId}`, '', ...items, '', `Express: ${r.express ? 'Ya (estimasi 1–4 jam setelah desain final disetujui)' : 'Tidak'}`, `Pengiriman: ${r.kirim}`, `Estimasi total: ${formatRupiah(r.total)}`, `File desain: ${hasil.fileUrl || '(dikirim via chat)'}`].join('\n');
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(pesan)}`;
       if (tab) tab.location = url; else location.href = url;
       el('cart-pesan').disabled = false;
