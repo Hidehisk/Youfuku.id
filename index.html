@@ -919,6 +919,24 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
               </div>
             </div>
 
+            <!-- Jumlah Warna Stiker -->
+            <div>
+              <label for="stiker-colors" class="block text-sm font-semibold text-charcoal mb-2">Jumlah Warna</label>
+              <select id="stiker-colors" class="w-full rounded-xl border border-zinc-300/90 bg-white/90 px-4 py-3.5 text-sm sm:text-base text-charcoal font-medium focus:border-zinc-700 focus:ring-2 focus:ring-zinc-700/15 outline-none transition-all shadow-sm">
+                <option value="1" selected>1 warna</option>
+                <option value="2">2 warna</option>
+                <option value="3">3 warna</option>
+                <option value="4">4 warna</option>
+                <option value="5">5 warna</option>
+                <option value="6">6 warna</option>
+                <option value="7">7 warna</option>
+                <option value="8">8 warna</option>
+                <option value="9">9 warna</option>
+                <option value="10">10 warna</option>
+              </select>
+              <p class="text-xs text-zinc-500 mt-1.5">Setiap tambahan warna dikenakan 95% dari harga bahan stiker. Berlaku kelipatan sesuai jumlah warna.</p>
+            </div>
+
             <!-- Opsi Express -->
             <div>
               <span class="block text-sm font-semibold text-charcoal mb-2.5">Opsi Tambahan</span>
@@ -1571,11 +1589,14 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
         const width  = Math.max(0, parseFloat(document.getElementById('stiker-width').value) || 0);
         const qty    = Math.max(1, parseInt(document.getElementById('stiker-qty').value, 10) || 1);
         const useExpress = document.getElementById('stiker-opt-express').checked;
+        const colors = Math.max(1, parseInt(document.getElementById('stiker-colors').value, 10) || 1);
 
         const areaPerPcs = length * width;
         const totalArea = areaPerPcs * qty;
         const rate = mat.pricePerCm2;
-        const unitPrice = areaPerPcs * rate;
+        const baseUnitPrice = areaPerPcs * rate;
+        const colorMultiplier = 1 + ((colors - 1) * 0.95);
+        const unitPrice = baseUnitPrice * colorMultiplier;
 
         let totalPrice = unitPrice * qty;
         let minApplied = false;
@@ -1599,7 +1620,7 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
         document.getElementById('row-stiker-express').classList.toggle('hidden', !useExpress);
         document.getElementById('out-stiker-express').textContent = `+${formatRupiah(STICKER_PRICING_CONFIG.extras.express.pricePerOrder)}`;
 
-        latestStickerSummary = { rate, mat, length, width, qty, useExpress, totalPrice, minApplied };
+        latestStickerSummary = { rate, mat, length, width, qty, colors, colorMultiplier, useExpress, totalPrice, minApplied };
         infoMinimal();
       } catch (err) {
         console.error('Error kalkulator stiker:', err);
@@ -1679,14 +1700,15 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
     function tambah(jenis, s, harga, tombol) {
       if (!(s.length > 0 && s.width > 0)) return;
       const opsi = jenis === 'akrilik' ? s.extrasList.filter((x) => x !== 'Express') : [];
-      cart.push({ jenis, harga, label: `${jenis === 'akrilik' ? 'Akrilik' : 'Stiker'} ${s.mat.label}, ${s.length} × ${s.width} cm, ${s.qty} pcs${opsi.length ? ', ' + opsi.join(', ') : ''}` });
+      const warna = jenis === 'stiker' && s.colors > 1 ? `, ${s.colors} warna` : '';
+      cart.push({ jenis, harga, label: `${jenis === 'akrilik' ? 'Akrilik' : 'Stiker'} ${s.mat.label}, ${s.length} × ${s.width} cm, ${s.qty} pcs${warna}${opsi.length ? ', ' + opsi.join(', ') : ''}` });
       renderCart();
       bukaCart();
     }
     el('btn-akrilik-wa').addEventListener('click', () => tambah('akrilik', latestAcrylicSummary, latestAcrylicSummary.totalPrice, 'btn-akrilik-wa-text'));
     el('btn-stiker-wa').addEventListener('click', () => {
       const s = latestStickerSummary;
-      tambah('stiker', s, s.length * s.width * s.qty * s.rate, 'btn-stiker-wa-text');
+      tambah('stiker', s, s.totalPrice, 'btn-stiker-wa-text');
     });
     el('cart-list').addEventListener('click', (e) => {
       if (e.target.dataset.hapus !== undefined) { cart.splice(Number(e.target.dataset.hapus), 1); renderCart(); }
@@ -1844,7 +1866,7 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
       el.addEventListener('change', calculateAcrylic);
     });
 
-    ['stiker-material', 'stiker-length', 'stiker-width', 'stiker-qty', 'stiker-opt-express'].forEach((id) => {
+    ['stiker-material', 'stiker-length', 'stiker-width', 'stiker-qty', 'stiker-colors', 'stiker-opt-express'].forEach((id) => {
       const el = document.getElementById(id);
       el.addEventListener('input', calculateSticker);
       el.addEventListener('change', calculateSticker);
