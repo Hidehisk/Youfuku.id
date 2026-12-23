@@ -1019,8 +1019,10 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
   <div id="cart-progress" aria-live="polite"></div>
   <ul id="cart-list" class="divide-y divide-zinc-200 text-sm"></ul>
   <label class="flex gap-3 text-sm"><input id="cart-express" type="checkbox"> Pengerjaan express (sekali per pesanan)</label>
-  <label class="flex gap-3 text-sm"><input id="cart-kirim" type="checkbox"> Pakai jasa kirim Youfuku (lewati kalau pesan GoSend sendiri)</label>
+  <label class="flex gap-3 text-sm"><input id="cart-kirim" type="checkbox"> Pakai jasa kirim Youfuku</label>
   <select id="cart-zona" aria-label="Kecamatan tujuan" class="hidden w-full border border-zinc-300 px-3 py-2.5 text-sm"></select>
+  <label class="flex gap-3 text-sm"><input id="cart-spx" type="checkbox"> SPX Sameday (checkout di Shopee)</label>
+  <p class="text-xs text-zinc-500 -mt-1 ml-6">Gratis untuk area tertentu. Tidak menambah nominal estimasi.</p>
   <label class="block text-sm">File desain (opsional, 1 file maks. 10 MB)<input id="cart-file" type="file" accept=".pdf,.ai,.cdr,.png,.jpg,.jpeg" class="block mt-1 text-xs"></label>
   <p id="cart-file-status" class="text-xs"></p>
   <div id="cart-ringkas" class="text-sm border-t border-zinc-200 pt-3" aria-live="polite"></div>
@@ -1639,7 +1641,9 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
       const express = cart.length && el('cart-express').checked
         ? Math.max(...cart.map((c) => (c.jenis === 'akrilik' ? ACRYLIC_PRICING_CONFIG : STICKER_PRICING_CONFIG).extras.express.pricePerOrder)) : 0;
       let ongkir = 0, kirim = 'Diatur sendiri';
-      if (el('cart-kirim').checked) {
+      if (el('cart-spx').checked) {
+        kirim = 'SPX Sameday (checkout di Shopee; gratis untuk area tertentu)';
+      } else if (el('cart-kirim').checked) {
         const z = ONGKIR.zona[el('cart-zona').value];
         ongkir = z.bisaGratis && barang > ONGKIR.gratisDiAtas ? 0 : z.tarif;
         kirim = `Youfuku ke ${z.nama} (${ongkir ? formatRupiah(ongkir) : 'GRATIS'})`;
@@ -1713,7 +1717,13 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
     el('cart-list').addEventListener('click', (e) => {
       if (e.target.dataset.hapus !== undefined) { cart.splice(Number(e.target.dataset.hapus), 1); renderCart(); }
     });
-    ['cart-express', 'cart-kirim', 'cart-zona'].forEach((id) => el(id).addEventListener('change', renderCart));
+    ['cart-express', 'cart-kirim', 'cart-zona', 'cart-spx'].forEach((id) => el(id).addEventListener('change', renderCart));
+    el('cart-kirim').addEventListener('change', () => {
+      if (el('cart-kirim').checked) el('cart-spx').checked = false;
+    });
+    el('cart-spx').addEventListener('change', () => {
+      if (el('cart-spx').checked) el('cart-kirim').checked = false;
+    });
     el('cart-pesan').addEventListener('click', async () => {
       const r = hitungCart();
       const items = cart.map((c, i) => `${i + 1}. ${c.label}`);
