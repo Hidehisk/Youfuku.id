@@ -43,6 +43,12 @@ function setupYoufukuSystem() {
     sheet.getRange('F:F').setNumberFormat('"Rp" #,##0');
     sheet.autoResizeColumns(1, 10);
   }
+  const statusRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(CONFIG.STATUSES, true)
+    .setAllowInvalid(false)
+    .build();
+  sheet.getRange(2, 9, Math.max(sheet.getMaxRows() - 1, 1), 1).setDataValidation(statusRule);
+  }
 
   let folder;
   if (folderId) {
@@ -176,6 +182,18 @@ function doGet(e) {
     return responseOutput_(params, { found: false, status: 'not_found' });
   } catch (err) {
     return responseOutput_(params, { found: false, error: String(err.message || err) });
+  }
+}
+
+// Otomatis memperbarui waktu saat admin mengubah kolom Status (I) di Google Sheets.
+function onEdit(e) {
+  if (!e || !e.range) return;
+  const range = e.range;
+  const sheet = range.getSheet();
+  if (sheet.getName() !== CONFIG.SHEET_NAME || range.getColumn() !== 9 || range.getRow() < 2) return;
+  const value = String(range.getValue() || '');
+  if (CONFIG.STATUSES.indexOf(value) !== -1) {
+    sheet.getRange(range.getRow(), 10).setValue(new Date());
   }
 }
 
