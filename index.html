@@ -1469,9 +1469,17 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
       try {
         const res = await fetch(DRIVE_UPLOAD_URL, {
           method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload),
         });
-        const result = await res.json();
+        const responseText = await res.text();
+        let result;
+        try { result = JSON.parse(responseText); }
+        catch (parseError) { throw new Error('Respons server tidak valid. Periksa deployment Apps Script.'); }
+        if (!res.ok || !result || result.ok !== true || !result.orderId) {
+          throw new Error((result && result.error) || 'Pesanan gagal disimpan ke server.');
+        }
 
         const orderId = result.orderId || fallbackId;
         const fileUrl = result.fileUrl || '';
@@ -1492,14 +1500,17 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
           isPreview: !result.orderId,
         };
       } catch (err) {
-        if (file && !fileTooLarge) {
-          statusEl.textContent = 'Koneksi upload gagal, silakan lampirkan file langsung di chat WhatsApp.';
+        console.error('Gagal menyimpan pesanan Youfuku:', err);
+        if (statusEl) {
+          statusEl.textContent = (file && !fileTooLarge ? 'Upload/pencatatan gagal: ' : 'Pencatatan pesanan gagal: ') +
+            (err.message || 'Periksa koneksi dan URL Apps Script.') + ' Pesanan belum tercatat; hubungi kami melalui WhatsApp.';
           statusEl.className = 'text-xs text-red-600 font-medium mt-2';
         }
         return {
           orderId: fallbackId,
           fileUrl: '',
           isPreview: true,
+          failed: true,
         };
       }
     }
