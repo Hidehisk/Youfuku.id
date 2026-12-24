@@ -777,9 +777,14 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <label class="flex items-start gap-3 p-3.5 rounded-xl border border-zinc-200 bg-white/80 hover:border-zinc-300 cursor-pointer transition-colors has-[:checked]:border-roseBrand has-[:checked]:bg-roseBrand/5 shadow-sm">
                   <input id="akrilik-opt-bending" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-600 rounded" />
-                  <div class="text-xs leading-snug">
+                  <div class="text-xs leading-snug flex-1">
                     <div class="font-semibold text-charcoal">Tekuk / Bending</div>
-                    <div id="label-akrilik-bending" class="text-zinc-500 mt-0.5">+Rp5.000/pcs</div>
+                    <div id="label-akrilik-bending" class="text-zinc-500 mt-0.5">+Rp3.000/bending</div>
+                    <div id="akrilik-bending-quantity-wrap" class="hidden mt-2">
+                      <label for="akrilik-bending-qty" class="block text-[11px] font-semibold text-zinc-600 mb-1">Jumlah bending</label>
+                      <input id="akrilik-bending-qty" type="number" min="1" max="100" step="1" value="1" class="w-24 rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs font-semibold text-charcoal focus:border-roseBrand focus:ring-2 focus:ring-roseBrand/15 outline-none" />
+                      <div class="text-[11px] text-zinc-500 mt-1">Rp3.000 × jumlah bending</div>
+                    </div>
                   </div>
                 </label>
 
@@ -1385,7 +1390,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
       materials: { '3mm_bening': { label: '3mm Bening', status: 'READY STOCK', pricePerCm2: 105 } },
       minimumPerPcs: 0, // ISI: harga minimum per pcs
       extras: {
-        bending: { label: 'Tekuk / Bending', pricePerPcs: 5000 },
+        bending: { label: 'Tekuk / Bending', pricePerBend: 3000 },
         holes: { label: 'Lubang Baut', pricePerPcs: 3000 },
         express: { label: 'Express', pricePerOrder: 20000 },
       },
@@ -1604,6 +1609,9 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
         const qty    = Math.max(1, parseInt(document.getElementById('akrilik-qty').value, 10) || 1);
 
         const useBending = document.getElementById('akrilik-opt-bending').checked;
+        const bendingQty = useBending ? Math.max(1, Math.min(100, parseInt(document.getElementById('akrilik-bending-qty').value, 10) || 1)) : 0;
+        document.getElementById('akrilik-bending-quantity-wrap').classList.toggle('hidden', !useBending);
+        const bendingCost = bendingQty * ACRYLIC_PRICING_CONFIG.extras.bending.pricePerBend;
         const useHoles   = document.getElementById('akrilik-opt-holes').checked;
         const useExpress = document.getElementById('akrilik-opt-express').checked;
 
@@ -1613,8 +1621,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
 
         const extrasList = [];
         if (useBending) {
-          unitPrice += ACRYLIC_PRICING_CONFIG.extras.bending.pricePerPcs;
-          extrasList.push(ACRYLIC_PRICING_CONFIG.extras.bending.label);
+          extrasList.push(`${ACRYLIC_PRICING_CONFIG.extras.bending.label} ${bendingQty} × ${formatRupiah(ACRYLIC_PRICING_CONFIG.extras.bending.pricePerBend)} = ${formatRupiah(bendingCost)}`);
         }
         if (useHoles) {
           unitPrice += ACRYLIC_PRICING_CONFIG.extras.holes.pricePerPcs;
@@ -1654,6 +1661,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
         }
 
         let totalPrice = unitPrice * qty;
+        totalPrice += bendingCost;
         if (useExpress) {
           totalPrice += ACRYLIC_PRICING_CONFIG.extras.express.pricePerOrder;
           extrasList.push(ACRYLIC_PRICING_CONFIG.extras.express.label);
@@ -2021,7 +2029,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
       }
     });
 
-    ['akrilik-material', 'akrilik-length', 'akrilik-width', 'akrilik-qty', 'akrilik-opt-bending', 'akrilik-opt-holes', 'akrilik-opt-express', 'akrilik-opt-grafir', 'grafir-p', 'grafir-l', 'akrilik-opt-timbul', 'timbul-material', 'timbul-p', 'timbul-l'].forEach((id) => {
+    ['akrilik-material', 'akrilik-length', 'akrilik-width', 'akrilik-qty', 'akrilik-opt-bending', 'akrilik-bending-qty', 'akrilik-opt-holes', 'akrilik-opt-express', 'akrilik-opt-grafir', 'grafir-p', 'grafir-l', 'akrilik-opt-timbul', 'timbul-material', 'timbul-p', 'timbul-l'].forEach((id) => {
       const el = document.getElementById(id);
       el.addEventListener('input', calculateAcrylic);
       el.addEventListener('change', calculateAcrylic);
