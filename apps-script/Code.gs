@@ -48,7 +48,6 @@ function setupYoufukuSystem() {
     .setAllowInvalid(false)
     .build();
   sheet.getRange(2, 9, Math.max(sheet.getMaxRows() - 1, 1), 1).setDataValidation(statusRule);
-  }
 
   let folder;
   if (folderId) {
