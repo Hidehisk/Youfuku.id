@@ -410,6 +410,47 @@ body #fuku-garage a[href*="shopee"]:not(.produk),body #yofu-living a[href*="shop
 body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);color:#fff;border:1px solid rgba(255,255,255,.3)}
 #fuku-garage a.tt::before{margin-right:8px}
 </style>
+<style id="visual-refinement">
+/* Softer, quieter brand cards */
+#fuku-garage > .absolute,
+#yofu-living > .absolute{
+  opacity:.035!important;
+  filter:blur(42px)!important;
+}
+body #fuku-garage{
+  background:linear-gradient(145deg,#81232b 0%,#5b2027 52%,#2b2023 100%)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:0 18px 38px -26px rgba(30,10,12,.55)!important;
+}
+body #yofu-living{
+  background:linear-gradient(145deg,#294638 0%,#1d3529 55%,#14271e 100%)!important;
+  border:1px solid rgba(218,231,218,.15)!important;
+  box-shadow:0 18px 38px -26px rgba(8,25,16,.5)!important;
+}
+/* TikTok Shop / Tokopedia card link: monochrome */
+body #fuku-garage a.tt{
+  background:#fff!important;
+  color:#111!important;
+  border:1px solid #d4d4d8!important;
+  box-shadow:none!important;
+}
+#fuku-garage a.tt::before{background-color:#111!important}
+/* Muted service cards, less saturated and less glare */
+#layanan a[href="/custom-akrilik-jogja/"]{
+  background:linear-gradient(145deg,#34434a,#27343b)!important;
+  border:1px solid #53636a!important;
+  box-shadow:0 12px 28px -22px rgba(0,0,0,.55)!important;
+}
+#layanan a[href="/cutting-sticker-jogja/"]{
+  background:linear-gradient(145deg,#49343a,#35272c)!important;
+  border:1px solid #695057!important;
+  box-shadow:0 12px 28px -22px rgba(0,0,0,.55)!important;
+}
+#layanan a[href="/custom-akrilik-jogja/"] span,
+#layanan a[href="/custom-akrilik-jogja/"] p{color:#d5dde0!important}
+#layanan a[href="/cutting-sticker-jogja/"] span,
+#layanan a[href="/cutting-sticker-jogja/"] p{color:#e2d5d8!important}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-roseBrand selection:text-white arch-grid">
 
@@ -573,13 +614,13 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
           <a href="/custom-akrilik-jogja/" class="group rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700 hover:border-rose-400 transition-all shadow-xl">
             <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-rose-300">01 · Laser cutting</span>
             <h3 class="font-display text-2xl sm:text-3xl font-extrabold mt-3">Custom Akrilik Jogja</h3>
-            <p class="text-sm text-zinc-300 leading-relaxed mt-3">Pelajari layanan custom akrilik 3 mm, pilihan bahan, cutting, bending, lubang baut, grafir, dan cara menghitung estimasi.</p>
+            <p class="text-sm text-zinc-300 leading-relaxed mt-3">Laser cutting akrilik 3 mm sesuai desain dan kebutuhan Anda.</p>
             <span class="inline-flex items-center gap-2 mt-6 text-sm font-bold text-rose-300 group-hover:gap-3 transition-all">Jelajahi layanan akrilik <span>→</span></span>
           </a>
           <a href="/cutting-sticker-jogja/" class="group rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-[#541d28] to-[#1b1116] border border-rose-900 hover:border-rose-400 transition-all shadow-xl">
             <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-rose-200">02 · Oracal 651</span>
             <h3 class="font-display text-2xl sm:text-3xl font-extrabold mt-3">Custom Cutting Sticker Jogja</h3>
-            <p class="text-sm text-rose-100/80 leading-relaxed mt-3">Lihat layanan cutting sticker untuk motor, helm, kaca, signage, dan branding usaha beserta bahan dan alur pemesanannya.</p>
+            <p class="text-sm text-rose-100/80 leading-relaxed mt-3">Cutting sticker presisi untuk motor, helm, kaca, dan kebutuhan usaha.</p>
             <span class="inline-flex items-center gap-2 mt-6 text-sm font-bold text-rose-200 group-hover:gap-3 transition-all">Jelajahi layanan cutting sticker <span>→</span></span>
           </a>
         </div>
@@ -1144,7 +1185,7 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
             <div class="relative z-10 grid grid-cols-3 gap-2 mt-6"><a class="produk" href="https://shopee.co.id/youfuku" target="_blank" rel="noopener"><span><img src="fuku-cvt.jpg" alt="CVT Cover" loading="lazy" onerror="this.remove()">Foto</span><b>CVT Cover</b></a><a class="produk" href="https://shopee.co.id/youfuku" target="_blank" rel="noopener"><span><img src="fuku-mudflap.jpg" alt="Mudflap" loading="lazy" onerror="this.remove()">Foto</span><b>Mudflap</b></a><a class="produk" href="https://shopee.co.id/youfuku" target="_blank" rel="noopener"><span><img src="fuku-rak.jpg" alt="Rak Bagasi" loading="lazy" onerror="this.remove()">Foto</span><b>Rak Bagasi</b></a></div>
             <div class="relative z-10 mt-8 pt-6 border-t border-white/20">
               <a href="/fuku-garage/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-black/25 hover:bg-black/40 text-white font-bold text-sm px-6 py-3.5 rounded-xl border border-white/40 transition-all active:scale-95 mb-3">
-                <span>Lihat Halaman Fuku Garage</span><span aria-hidden="true">↗</span>
+                <span>Lihat lebih lanjut</span>
               </a>
               <a
                 href="https://shopee.co.id/youfuku"
@@ -1191,7 +1232,7 @@ body #fuku-garage a.tt{background:linear-gradient(90deg,#000 0 50%,#03AC0E 50%);
 
             <div class="relative z-10 mt-8 pt-6 border-t border-yofu-ivory/15">
               <a href="/yofu-living/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/10 text-yofu-ivory font-bold text-sm px-6 py-3.5 rounded-xl border border-yofu-brass/60 transition-all active:scale-95 mb-3">
-                <span>Lihat Halaman Yofu Living</span><span aria-hidden="true">↗</span>
+                <span>Lihat lebih lanjut</span>
               </a>
               <a
                 href="https://shopee.co.id/yofuliving"
