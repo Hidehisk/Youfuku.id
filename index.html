@@ -398,10 +398,16 @@ body #top>section:first-child a[href="#kalkulator-stiker"]{background:linear-gra
 .animasi{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s ease}
 .animasi.tampil{opacity:1;translate:0 0}
 #lacak-pesanan .tilt-card{background:linear-gradient(160deg,#fff,#F4F4F5);border-top:4px solid #C9283B}
-.jejak{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:22px;text-align:center;font-size:12px;font-weight:600}
-.jejak li{position:relative}
-.jejak li+li::before{content:'';position:absolute;top:21px;right:50%;width:100%;border-top:2px dashed #D4D4D8}
-.jejak i{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:999px;background:#fff;border:2px solid #E4E4E7;font-style:normal}
+.jejak{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px;text-align:center;font-size:12px;font-weight:600;gap:0}
+.jejak li{position:relative;color:#A1A1AA;transition:color .25s ease}
+.jejak li+li::before{content:'';position:absolute;top:21px;right:50%;width:100%;border-top:2px dashed #D4D4D8;transition:border-color .25s ease,border-style .25s ease}
+.jejak li.is-complete,.jejak li.is-active{color:#27272A}
+.jejak li.is-complete+li::before,.jejak li.is-active+li::before{border-top:2px solid #C9283B}
+.jejak i{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:999px;background:#fff;border:2px solid #E4E4E7;color:#A1A1AA;font-style:normal;transition:all .25s ease}
+.jejak li.is-complete i{background:#FEE2E2;border-color:#E7A0A8;color:#A7192D}
+.jejak li.is-active i{width:50px;height:50px;margin-top:-3px;margin-bottom:3px;background:linear-gradient(145deg,#D92F43,#A7192D);border:3px solid #fff;color:#fff;box-shadow:0 0 0 3px rgba(201,40,59,.22),0 7px 20px rgba(201,40,59,.25);transform:scale(1.04)}
+.jejak li.is-active span{font-weight:800;color:#A7192D}
+@media(max-width:420px){.jejak{font-size:10px}.jejak i{width:38px;height:38px}.jejak li+li::before{top:18px}.jejak li.is-active i{width:44px;height:44px;margin-top:-3px;margin-bottom:3px}}
 body .nav-ig-btn{background:linear-gradient(45deg,#F9A13B,#E1306C 50%,#833AB4);border-color:transparent;color:#fff}
 body .nav-ig-btn:hover{color:#fff;filter:brightness(1.1)}
 body #fuku-garage a[href*="shopee"]:not(.produk),body #yofu-living a[href*="shopee"]{background:#EE4D2D;color:#fff;border-color:#EE4D2D}
@@ -1156,7 +1162,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
         </div>
 
         <div class="tilt-card acrylic-panel rounded-3xl p-6 sm:p-8">
-          <ol class="jejak"><li><i>📝</i>Menunggu</li><li><i>⚙️</i>Diproses</li><li><i>🚚</i>Dikirim</li><li><i>✅</i>Selesai</li></ol>
+          <ol class="jejak" aria-label="Tahapan status pesanan"><li><i>📝</i><span>Menunggu</span></li><li><i>⚙️</i><span>Diproses</span></li><li><i>🚚</i><span>Dikirim</span></li><li><i>✅</i><span>Selesai</span></li></ol>
           <form id="track-order-form" class="flex flex-col sm:flex-row gap-3">
             <label for="track-order-input" class="sr-only">Nomor Pesanan</label>
             <input
@@ -1862,6 +1868,30 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
       document.body.removeChild(helper);
     });
 
+    // Sorot tahapan pelacakan sesuai status pesanan.
+    function updateTrackingSteps(status) {
+      const steps = Array.from(document.querySelectorAll('.jejak li'));
+      const statusIndex = {
+        'Menunggu Diproses': 0,
+        'Sedang Diproses': 1,
+        'Dikirim': 2,
+        'Selesai': 3
+      };
+      const activeIndex = Object.prototype.hasOwnProperty.call(statusIndex, status)
+        ? statusIndex[status]
+        : 0;
+
+      steps.forEach((step, index) => {
+        step.classList.toggle('is-complete', index < activeIndex);
+        step.classList.toggle('is-active', index === activeIndex);
+        if (index === activeIndex) {
+          step.setAttribute('aria-current', 'step');
+        } else {
+          step.removeAttribute('aria-current');
+        }
+      });
+    }
+
     // Lacak Pesanan via GET Apps Script
     function getStatusBadgeClass(status) {
       switch (status) {
@@ -1945,6 +1975,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
         } else {
           const record = data.order || data;
           const statusLabel = record.status || 'Menunggu Diproses';
+          updateTrackingSteps(statusLabel);
           const serviceLabel = record.service || '-';
           const isExpress = Boolean(record.express);
           const updatedAt = record.updatedAt || record.timestamp || '-';
