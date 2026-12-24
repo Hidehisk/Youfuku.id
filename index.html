@@ -779,11 +779,11 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
                   <input id="akrilik-opt-bending" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-600 rounded" />
                   <div class="text-xs leading-snug flex-1">
                     <div class="font-semibold text-charcoal">Tekuk / Bending</div>
-                    <div id="label-akrilik-bending" class="text-zinc-500 mt-0.5">+Rp3.000/bending</div>
+                    <div id="label-akrilik-bending" class="text-zinc-500 mt-0.5">+Rp4.000/bending</div>
                     <div id="akrilik-bending-quantity-wrap" class="hidden mt-2">
                       <label for="akrilik-bending-qty" class="block text-[11px] font-semibold text-zinc-600 mb-1">Jumlah bending</label>
                       <input id="akrilik-bending-qty" type="number" min="1" max="100" step="1" value="1" class="w-24 rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs font-semibold text-charcoal focus:border-roseBrand focus:ring-2 focus:ring-roseBrand/15 outline-none" />
-                      <div class="text-[11px] text-zinc-500 mt-1">Rp3.000 × jumlah bending</div>
+                      <div class="text-[11px] text-zinc-500 mt-1">Rp4.000 × jumlah bending</div>
                     </div>
                   </div>
                 </label>
@@ -1390,7 +1390,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
       materials: { '3mm_bening': { label: '3mm Bening', status: 'READY STOCK', pricePerCm2: 105 } },
       minimumPerPcs: 0, // ISI: harga minimum per pcs
       extras: {
-        bending: { label: 'Tekuk / Bending', pricePerBend: 3000 },
+        bending: { label: 'Tekuk / Bending', pricePerBend: 4000 },
         holes: { label: 'Lubang Baut', pricePerPcs: 3000 },
         express: { label: 'Express', pricePerOrder: 20000 },
       },
@@ -1577,7 +1577,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
     }
 
     function syncLabelsAndLinks() {
-      document.getElementById('label-akrilik-bending').textContent = `+${formatRupiah(ACRYLIC_PRICING_CONFIG.extras.bending.pricePerPcs)}/pcs`;
+      document.getElementById('label-akrilik-bending').textContent = `+${formatRupiah(ACRYLIC_PRICING_CONFIG.extras.bending.pricePerBend)}/bending`;
       document.getElementById('label-akrilik-holes').textContent   = `+${formatRupiah(ACRYLIC_PRICING_CONFIG.extras.holes.pricePerPcs)}/pcs`;
       document.getElementById('label-akrilik-express').textContent = `+${formatRupiah(ACRYLIC_PRICING_CONFIG.extras.express.pricePerOrder)}/order`;
       document.getElementById('label-stiker-express').textContent  = `+${formatRupiah(STICKER_PRICING_CONFIG.extras.express.pricePerOrder)} per order`;
