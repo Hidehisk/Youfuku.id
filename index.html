@@ -1372,7 +1372,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
 
   <script>
     const WHATSAPP_NUMBER = '6282224460011';
-    const DRIVE_UPLOAD_URL = ''; // ISI: URL Web App Apps Script (/exec)
+    const DRIVE_UPLOAD_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE'; // Ganti dengan URL Web App Apps Script yang berakhiran /exec
     const formatRupiah = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
     // Tambahkan harga bahan lain di sini, lalu hapus "disabled" pada pilihannya di HTML
     const ACRYLIC_PRICING_CONFIG = {
@@ -1442,7 +1442,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
 
       const fallbackId = createLocalPreviewOrderId();
 
-      if (!DRIVE_UPLOAD_URL) {
+      if (!DRIVE_UPLOAD_URL || DRIVE_UPLOAD_URL.includes('PASTE_APPS_SCRIPT_WEB_APP_URL_HERE')) {
         if (file && !fileTooLarge) {
           statusEl.textContent = 'URL Google Apps Script belum diatur; kirim file langsung di chat WhatsApp.';
           statusEl.className = 'text-xs text-amber-700 font-medium mt-2';
@@ -1481,7 +1481,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
             statusEl.textContent = `Berhasil diupload: ${file.name}`;
             statusEl.className = 'text-xs text-emerald-700 font-medium mt-2';
           } else {
-            statusEl.textContent = 'Pesanan tercatat; jika file belum masuk, lampirkan di chat WA.';
+            statusEl.textContent = 'Pesanan tersimpan, tetapi link file tidak diterima. Lampirkan file di chat WhatsApp.';
             statusEl.className = 'text-xs text-amber-700 font-medium mt-2';
           }
         }
@@ -1517,7 +1517,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
       if (isPreview) {
         modeEl.textContent = 'ID Preview Lokal';
         modeEl.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
-        noteEl.textContent = 'DRIVE_UPLOAD_URL belum diisi. ID preview tetap disertakan ke WhatsApp; aktifkan Apps Script untuk sinkronisasi Google Sheets.';
+        noteEl.textContent = 'Backend Google Drive/Sheets belum dihubungkan. Pesanan ini memakai ID sementara; hubungkan URL Apps Script agar pesanan tersimpan dan dapat dilacak.';
       } else {
         modeEl.textContent = 'Tercatat di Sheets';
         modeEl.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
@@ -1876,6 +1876,28 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
       box.classList.remove('hidden');
     }
 
+    // Google Apps Script ContentService mendukung JSONP untuk GET lintas domain.
+    function fetchOrderStatusJSONP(orderId) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'yfkTrack_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const script = document.createElement('script');
+        const separator = DRIVE_UPLOAD_URL.includes('?') ? '&' : '?';
+        const cleanup = () => {
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          clearTimeout(timeout);
+        };
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error('Waktu tunggu pelacakan habis.'));
+        }, 15000);
+        window[callbackName] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error('Tidak dapat menghubungi server pelacakan.')); };
+        script.src = DRIVE_UPLOAD_URL + separator + 'orderId=' + encodeURIComponent(orderId) + '&callback=' + callbackName;
+        document.head.appendChild(script);
+      });
+    }
+
     document.getElementById('track-order-form').addEventListener('submit', async function (e) {
       e.preventDefault();
       const input = document.getElementById('track-order-input');
@@ -1888,10 +1910,10 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
         return;
       }
 
-      if (!DRIVE_UPLOAD_URL) {
+      if (!DRIVE_UPLOAD_URL || DRIVE_UPLOAD_URL.includes('PASTE_APPS_SCRIPT_WEB_APP_URL_HERE')) {
         renderTrackMessage(
           'Pelacakan online belum tersedia',
-          'Silakan tanyakan status pesanan Anda lewat WhatsApp 082224460011.',
+          'Hubungkan URL Web App Apps Script pada konfigurasi website terlebih dahulu, atau tanyakan status lewat WhatsApp 082224460011.',
           'bg-amber-50/80'
         );
         return;
@@ -1901,9 +1923,7 @@ body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
       btnText.textContent = 'Mencari...';
 
       try {
-        const separator = DRIVE_UPLOAD_URL.includes('?') ? '&' : '?';
-        const res = await fetch(`${DRIVE_UPLOAD_URL}${separator}orderId=${encodeURIComponent(orderId)}`);
-        const data = await res.json();
+        const data = await fetchOrderStatusJSONP(orderId);
 
         if (!data || data.found === false || data.status === 'not_found') {
           renderTrackMessage(
