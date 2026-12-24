@@ -451,6 +451,45 @@ body #fuku-garage a.tt{
 #layanan a[href="/cutting-sticker-jogja/"] span,
 #layanan a[href="/cutting-sticker-jogja/"] p{color:#e2d5d8!important}
 </style>
+<style id="calculator-softness-and-service-reset">
+/* Restore the original blue and red service-card colors */
+#layanan a[href="/custom-akrilik-jogja/"]{
+  background:linear-gradient(145deg,#0E6E8C,#0A3A55 55%,#071C2E)!important;
+  border:1px solid rgba(127,231,240,.45)!important;
+  box-shadow:0 24px 44px -20px rgba(34,190,220,.55)!important;
+}
+#layanan a[href="/cutting-sticker-jogja/"]{
+  background:linear-gradient(145deg,#E0313F,#9C101C 55%,#3D060C)!important;
+  border:1px solid rgba(255,170,170,.45)!important;
+  box-shadow:0 24px 44px -20px rgba(230,40,55,.55)!important;
+}
+#layanan a[href="/custom-akrilik-jogja/"] span,
+#layanan a[href="/custom-akrilik-jogja/"] p{color:#D5F6FB!important}
+#layanan a[href="/cutting-sticker-jogja/"] span,
+#layanan a[href="/cutting-sticker-jogja/"] p{color:#FFE9EA!important}
+/* Compact service cards */
+#layanan .grid.md\:grid-cols-2{max-width:820px!important;gap:14px!important}
+#layanan .grid.md\:grid-cols-2 > a{padding:20px 22px!important;border-radius:20px!important}
+#layanan .grid.md\:grid-cols-2 > a h3{font-size:1.35rem!important;line-height:1.25!important;margin-top:9px!important}
+#layanan .grid.md\:grid-cols-2 > a p{font-size:12px!important;line-height:1.55!important;margin-top:8px!important}
+#layanan .grid.md\:grid-cols-2 > a > span:last-child{font-size:12px!important;margin-top:14px!important}
+/* Reduce ambient lighting across the homepage */
+body > .fixed[aria-hidden="true"] .orb-a,
+body > .fixed[aria-hidden="true"] .orb-b{opacity:.18!important}
+/* Softer light/reflection behind and on calculator panels */
+#kalkulator-akrilik .acrylic-panel,
+#kalkulator-stiker .acrylic-panel{
+  box-shadow:0 12px 30px -22px rgba(20,22,25,.13),0 2px 8px -5px rgba(198,164,103,.045),inset 0 1px 0 rgba(255,255,255,.72)!important;
+  backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+}
+#kalkulator-akrilik .tilt-card::before,
+#kalkulator-stiker .tilt-card::before{
+  background:radial-gradient(420px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(255,255,255,.07),rgba(255,255,255,.025) 32%,transparent 68%)!important;
+}
+#kalkulator-akrilik .tilt-card:hover::before,
+#kalkulator-stiker .tilt-card:hover::before{opacity:.45!important}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-roseBrand selection:text-white arch-grid">
 
