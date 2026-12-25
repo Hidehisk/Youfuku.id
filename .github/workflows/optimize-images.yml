@@ -3,14 +3,6 @@ name: Optimize website photos
 on:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/optimize-images.yml'
-      - 'CUTTING STICKER.jpeg'
-      - 'CUTTING.jpeg'
-      - 'GAMBAR BENDING (1).jpeg'
-      - 'GAMBAR BENDING (2).jpeg'
-      - 'GRAFIR.jpeg'
-      - 'PRINT STICKER.jpeg'
 
 permissions:
   contents: write
